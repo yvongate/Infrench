@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center bg-gray-100">
+  <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
+    <h2 class="text-3xl font-bold mb-5 text-center">Admin Connexion</h2>
+    <form method="POST" action="{{ url_for('auth.admin_login') }}" class="space-y-4">
+      {{ form.hidden_tag() }}
+      <div>
+        {{ form.username.label(class_="block font-semibold") }}
+        {{ form.username(class_="mt-1 block w-full p-2 border border-gray-300 rounded-md") }}
+      </div>
+      <div>
+        {{ form.password.label(class_="block font-semibold") }}
+        {{ form.password(class_="mt-1 block w-full p-2 border border-gray-300 rounded-md") }}
+      </div>
+      <div class="flex items-center">
+        {{ form.remember_me(class_="mr-2") }} {{ form.remember_me.label(class_="font-semibold") }}
+      </div>
+      <div>
+        <input type="submit" value="Login" class="w-full p-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

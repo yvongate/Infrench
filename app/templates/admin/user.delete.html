@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center bg-gray-100">
+  <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
+    <h1 class="text-3xl font-bold mb-5">Supprimer l'utilisateur</h1>
+    <p>Êtes-vous sûr de vouloir supprimer l'utilisateur suivant ?</p>
+    <ul class="mb-5">
+      <li><strong>ID:</strong> {{ user.id }}</li>
+      <li><strong>Nom d'utilisateur:</strong> {{ user.username }}</li>
+      <li><strong>Email:</strong> {{ user.email }}</li>
+    </ul>
+    <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}">
+      <input type="hidden" name="confirmation" value="yes">
+      <button type="submit" class="w-full p-3 bg-red-600 text-white rounded-md hover:bg-red-700">Supprimer</button>
+    </form>
+    <a href="{{ url_for('admin.user_list') }}" class="block mt-5 text-blue-600 hover:underline">Annuler</a>
+  </div>
+</div>
+{% endblock %}

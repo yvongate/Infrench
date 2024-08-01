@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}Statistiques des Utilisateurs{% endblock %}
+
+{% block content %}
+  <h1>Statistiques des Utilisateurs</h1>
+  <canvas id="userChart" width="400" height="200"></canvas>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+      if (typeof Chart === 'undefined') {
+          console.error('Chart.js n\'est pas chargé correctement.');
+      } else {
+          console.log('Chart.js est chargé.');
+          var ctx = document.getElementById('userChart').getContext('2d');
+          var userChart = new Chart(ctx, {
+              type: 'bar',
+              data: {
+                  labels: ['Utilisateurs', 'Admins', 'Vidéos'],
+                  datasets: [{
+                      label: 'Statistiques',
+                      data: [{{ user_count }}, {{ admin_count }}, {{ video_count }}],
+                      backgroundColor: [
+                          'rgba(255, 99, 132, 0.2)',
+                          'rgba(54, 162, 235, 0.2)',
+                          'rgba(75, 192, 192, 0.2)'
+                      ],
+                      borderColor: [
+                          'rgba(255, 99, 132, 1)',
+                          'rgba(54, 162, 235, 1)',
+                          'rgba(75, 192, 192, 1)'
+                      ],
+                      borderWidth: 1
+                  }]
+              },
+              options: {
+                  scales: {
+                      y: {
+                          beginAtZero: true
+                      }
+                  }
+              }
+          });
+      }
+  </script>
+  <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-secondary mt-3">Retour à l'accueil admin</a>
+{% endblock %}

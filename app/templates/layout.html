@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{ url_for('static', filename='css/build.css') }}" rel="stylesheet">
+    <title>{% block title %}{% endblock %} - Infrench</title>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="bg-blue-600 text-white py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold"><a href="{{ url_for('routes.dashboard') }}">Infrench</a></h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto mt-10 p-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if not request.endpoint in ['auth.login', 'auth.signup'] %}
+    <div class="max-w-6xl mx-auto mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="bg-gray-200 mt-4 p-4 rounded border">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    {% endif %}
+
+    <footer class="bg-blue-600 text-white py-4 mt-auto">
+        <div class="max-w-6xl mx-auto text-center">© 2024 Infrench</div>
+    </footer>
+</body>
+
+</html>

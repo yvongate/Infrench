@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center bg-gray-100">
+  <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
+    <h1 class="text-3xl font-bold mb-5">Messagerie Interne</h1>
+    <form method="POST" action="{{ url_for('admin.message_users') }}" class="space-y-4">
+      <div>
+        <label for="recipient_id" class="block font-semibold">Destinataire:</label>
+        <select id="recipient_id" name="recipient_id" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+          {% for user in users %}
+            <option value="{{ user.id }}">{{ user.username }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="message_content" class="block font-semibold">Message:</label>
+        <textarea id="message_content" name="message_content" rows="4" class="mt-1 block w-full p-2 border border-gray-300 rounded-md"></textarea>
+      </div>
+      <button type="submit" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">Envoyer</button>
+    </form>
+    <a href="{{ url_for('admin.admin_dashboard') }}" class="block mt-5 text-blue-600 hover:underline">Retour à l'accueil admin</a>
+  </div>
+</div>
+{% endblock %}

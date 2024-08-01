@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center bg-gray-100">
+  <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
+    <h1 class="text-3xl font-bold mb-5">Créer un utilisateur</h1>
+    <form method="POST" action="">
+      {{ form.hidden_tag() }}
+      <div class="space-y-4">
+        <div>
+          {{ form.username.label }}<br>
+          {{ form.username(size=32, class="w-full p-2 border border-gray-300 rounded-md") }}<br>
+        </div>
+        <div>
+          {{ form.email.label }}<br>
+          {{ form.email(size=64, class="w-full p-2 border border-gray-300 rounded-md") }}<br>
+        </div>
+        <div>
+          {{ form.password.label }}<br>
+          {{ form.password(size=32, class="w-full p-2 border border-gray-300 rounded-md") }}<br>
+        </div>
+        <div>
+          {{ form.confirm.label }}<br>
+          {{ form.confirm(size=32, class="w-full p-2 border border-gray-300 rounded-md") }}<br>
+        </div>
+        <div>
+          {{ form.is_admin.label }}<br>
+          {{ form.is_admin() }}<br>
+        </div>
+        <div>
+          <button type="submit" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">Enregistrer</button>
+        </div>
+      </div>
+    </form>
+    <a href="{{ url_for('admin.admin_dashboard') }}" class="block mt-5 text-blue-600 hover:underline">Retour à l'accueil admin</a>
+  </div>
+</div>
+{% endblock %}

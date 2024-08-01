@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Créer' if not user else 'Modifier' }} Utilisateur</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <div class="min-h-screen flex flex-col justify-center items-center">
+    <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
+      <h1 class="text-3xl font-bold mb-5">{{ 'Créer' if not user else 'Modifier' }} Utilisateur</h1>
+      <form method="POST" class="space-y-4">
+        {{ form.hidden_tag() }}
+        <div>
+          {{ form.username.label }}<br>
+          {{ form.username(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}<br>
+          {% for error in form.username.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+          {% endfor %}
+        </div>
+        <div>
+          {{ form.email.label }}<br>
+          {{ form.email(size=64, class_="w-full p-2 border border-gray-300 rounded-md") }}<br>
+          {% for error in form.email.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+          {% endfor %}
+        </div>
+        <div>
+          {{ form.is_admin.label }}<br>
+          {{ form.is_admin(class_="w-full p-2 border border-gray-300 rounded-md") }}<br>
+          {% for error in form.is_admin.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+          {% endfor %}
+        </div>
+        <div>
+          {{ form.password.label }}<br>
+          {{ form.password(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}<br>
+          {% for error in form.password.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+          {% endfor %}
+        </div>
+        <div>
+          {{ form.confirm.label }}<br>
+          {{ form.confirm(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}<br>
+          {% for error in form.confirm.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+          {% endfor %}
+        </div>
+        <div>
+          <button type="submit" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">{{ 'Créer' if not user else 'Modifier' }}</button>
+        </div>
+      </form>
+      <a href="{{ url_for('admin.user_list') }}" class="block mt-5 text-blue-600 hover:underline">Retour à la liste des utilisateurs</a>
+    </div>
+  </div>
+</body>
+</html>

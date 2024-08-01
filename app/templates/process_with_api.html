@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Process With API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Process With API</h1>
+    <form action="{{ url_for('routes.process_with_api_route') }}" method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.video.label }} {{ form.video }}
+        </div>
+        <div>
+            <label for="api_key">API Key:</label>
+            <input type="text" name="api_key" id="api_key" required>
+        </div>
+        <div>
+            {{ form.submit }}
+        </div>
+    </form>
+
+    {% if video_processed %}
+        <div>
+            <p>La vidéo a été traitée avec succès!</p>
+            <video width="320" height="240" controls>
+                <source src="{{ url_for('serve_uploaded_file', filename=output_filename) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <br>
+            <a href="{{ url_for('serve_uploaded_file', filename=output_filename) }}" download>
+                <button type="button">Télécharger la vidéo</button>
+            </a>
+        </div>
+    {% endif %}
+</body>
+</html>

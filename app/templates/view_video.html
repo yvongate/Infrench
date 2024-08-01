@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block title %}View Video{% endblock %}
+{% block content %}
+<h1>View Video</h1>
+<video controls>
+    <source src="{{ url_for('routes.serve_output_file', filename=video_filename) }}" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+{% endblock %}
