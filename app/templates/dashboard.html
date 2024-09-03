@@ -1,113 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <title>Tableau de board - Infrench</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <title>Tableau de bord - Infrench</title>
     <style>
-        .break-all {
-            word-break: break-all;
-            word-wrap: break-word;
-        }
+      .break-all {
+        word-break: break-all;
+        word-wrap: break-word;
+      }
     </style>
-</head>
+  </head>
 
-<body class="bg-gray-100 min-h-screen flex flex-col">
-    <header class="bg-blue-600 text-white py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold">Tableau de bord</h1>
-            <form method="POST" action="{{ url_for('auth.logout') }}">
-                <input type="hidden" class="btn btn-danger" name="csrf_token" value="{{ csrf_token() }}"/>
-                <button type="submit" class="p-2 bg-red-600 text-white rounded-md hover:bg-red-700 cursor-pointer">Déconnexion</button>
-            </form>
-        </div>
+  <body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+    >
+      <div class="flex items-center">
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="Logo"
+          class="h-11"
+        />
+        <span class="ml-2 font-bold text-2xl">Infrench</span>
+      </div>
+      <div class="flex space-x-4">
+        <a
+          href="/how_to_use_and_improve_english"
+          class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
+          >Comment utiliser?</a
+        >
+        <a
+          href="/pricing"
+          class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition"
+          >Tarifs</a
+        >
+        <form
+          method="POST"
+          action="{{ url_for('auth.logout') }}"
+          class="inline"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button
+            type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition"
+          >
+            Déconnexion
+          </button>
+        </form>
+      </div>
     </header>
 
-    <main class="max-w-6xl mx-auto mt-10 p-4">
-        <div class="text-center mb-10">
-            <h1 class="text-3xl font-bold mb-2">Tableau de bord</h1>
-            <p class="text-xl">Bienvenue, {{ username }}!</p>
-        </div>
+    <!-- Main content -->
+    <main class="max-w-6xl mx-auto mt-10 p-4 flex-grow">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold mb-2">Tableau de bord</h1>
+        <p class="text-xl">Bienvenue, {{ username }}!</p>
+      </div>
 
-        <!-- Flex container for forms -->
-        <div class="flex flex-col md:flex-row justify-between items-start space-y-6 md:space-y-0 md:space-x-4">
-            <!-- Process with API Form -->
-            <form method="post" action="{{ url_for('routes.process_with_api_route') }}" enctype="multipart/form-data" class="bg-white p-6 rounded-md shadow-md w-full md:w-1/2">
-                {{ process_with_api_form.hidden_tag() }}
-                <div class="mb-4">
-                    <label for="video" class="block text-left mb-2">{{ process_with_api_form.video.label }}</label>
-                    {{ process_with_api_form.video(class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div class="mb-4">
-                    <label for="api_key" class="block text-left mb-2">{{ process_with_api_form.api_key.label }}</label>
-                    {{ process_with_api_form.api_key(class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    {{ process_with_api_form.submit(class_="p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer") }}
-                </div>
-                <div class="mt-4 text-sm">
-                    <a href="https://www.assemblyai.com" class="text-blue-600 hover:underline" target="_blank">Récupérez votre clé API sur AssemblyAI</a>
-                    <br>
-                    <a href="/how_to_use_and_improve_english" class="text-blue-600 hover:underline" target="_blank">Comment cela fonctionne?</a>
-                </div>
+      <!-- Flex container for forms -->
+      <div
+        class="flex flex-col md:flex-row justify-between items-start space-y-6 md:space-y-0 md:space-x-4"
+      >
+        <!-- Process with API Form -->
+        <form
+          method="post"
+          action="{{ url_for('routes.process_with_api_route') }}"
+          enctype="multipart/form-data"
+          class="bg-white p-6 rounded-md shadow-md w-full md:w-1/2"
+        >
+          {{ process_with_api_form.hidden_tag() }}
+          <div class="mb-4">
+            <label for="video" class="block text-left mb-2"
+              >{{ process_with_api_form.video.label }}</label
+            >
+            {{ process_with_api_form.video(class_="w-full p-2 border
+            border-gray-300 rounded-md") }}
+          </div>
+          <div class="mb-4">
+            <label for="api_key" class="block text-left mb-2"
+              >{{ process_with_api_form.api_key.label }}</label
+            >
+            {{ process_with_api_form.api_key(class_="w-full p-2 border
+            border-gray-300 rounded-md") }}
+          </div>
+          <div>
+            {{ process_with_api_form.submit(class_="p-3 bg-blue-600 text-white
+            rounded-md hover:bg-blue-700 cursor-pointer") }}
+          </div>
+          <div class="mt-4 text-sm">
+            <a
+              href="https://www.assemblyai.com"
+              class="text-blue-600 hover:underline"
+              target="_blank"
+              >Récupérez votre clé API sur AssemblyAI</a
+            >
+            <br />
+            <a
+              href="/how_to_use_and_improve_english"
+              class="text-blue-600 hover:underline"
+              target="_blank"
+              >Comment cela fonctionne?</a
+            >
+          </div>
+        </form>
+
+        <!-- Process without API Form -->
+        <form
+          method="post"
+          action="{{ url_for('routes.process_without_api_route') }}"
+          enctype="multipart/form-data"
+          class="bg-white p-6 rounded-md shadow-md w-full md:w-1/2"
+        >
+          {{ process_without_api_form.hidden_tag() }}
+          <div class="mb-4">
+            <label for="video" class="block text-left mb-2"
+              >{{ process_without_api_form.video.label }}</label
+            >
+            {{ process_without_api_form.video(class_="w-full p-2 border
+            border-gray-300 rounded-md") }}
+          </div>
+          <div>
+            {{ process_without_api_form.submit(class_="p-3 bg-blue-600
+            text-white rounded-md hover:bg-blue-700 cursor-pointer") }}
+          </div>
+        </form>
+      </div>
+
+      <!-- List of Processed Videos -->
+      <div class="mt-10">
+        <h2 class="text-2xl font-bold mb-5">Vidéos traitées</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {% for video in videos %}
+          <div class="bg-white p-4 rounded-md shadow-md">
+            <video controls class="video w-full mb-4">
+              <source
+                src="{{ url_for('routes.serve_uploaded_file', filename=video.filename) }}"
+                type="video/mp4"
+              />
+              Votre navigateur ne supporte pas la balise vidéo.
+            </video>
+            <p class="break-all">{{ video.filename }}</p>
+            <!-- Delete Video Form -->
+            <form
+              method="post"
+              action="{{ url_for('routes.delete_video', video_id=video.id) }}"
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette vidéo ?');"
+              class="mt-2"
+            >
+              <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+              />
+              <button
+                type="submit"
+                class="p-2 bg-red-600 text-white rounded-md hover:bg-red-700 cursor-pointer"
+              >
+                Supprimer
+              </button>
             </form>
-
-            <!-- Process without API Form -->
-            <form method="post" action="{{ url_for('routes.process_without_api_route') }}" enctype="multipart/form-data" class="bg-white p-6 rounded-md shadow-md w-full md:w-1/2">
-                {{ process_without_api_form.hidden_tag() }}
-                <div class="mb-4">
-                    <label for="video" class="block text-left mb-2">{{ process_without_api_form.video.label }}</label>
-                    {{ process_without_api_form.video(class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    {{ process_without_api_form.submit(class_="p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer") }}
-                </div>
-            </form>
+          </div>
+          {% endfor %}
         </div>
-
-        <!-- List of Processed Videos -->
-        <div class="mt-10">
-            <h2 class="text-2xl font-bold mb-5">Vidéos traitées</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {% for video in videos %}
-                <div class="bg-white p-4 rounded-md shadow-md">
-                    <video controls class="video w-full mb-4">
-                        <source src="{{ url_for('routes.serve_uploaded_file', filename=video.filename) }}" type="video/mp4">
-                        Votre navigateur ne supporte pas la balise vidéo.
-                    </video>
-                    <p class="break-all">{{ video.filename }}</p>
-                    <!-- Delete Video Form -->
-                    <form method="post" action="{{ url_for('routes.delete_video', video_id=video.id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette vidéo ?');" class="mt-2">
-                        <input type="hidden" class="btn btn-danger" name="csrf_token" value="{{ csrf_token() }}"/>
-                        <button type="submit" class="p-2 bg-red-600 text-white rounded-md hover:bg-red-700 cursor-pointer">Supprimer</button>
-                    </form>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
+      </div>
     </main>
 
-    <footer class="bg-blue-600 text-white py-4 mt-auto">
-        <div class="max-w-6xl mx-auto text-center">© 2024 Infrench</div>
+    <!-- Footer -->
+    <footer
+      class="bg-blue-300 text-white p-4 flex justify-between items-center mt-auto"
+    >
+      <div class="flex space-x-4">
+        <a href="https://www.instagram.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='ig2.png') }}"
+            alt="Instagram"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='fb2.png') }}"
+            alt="Facebook"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='wha2.png') }}"
+            alt="WhatsApp"
+            class="h-8 w-8"
+          />
+        </a>
+      </div>
+      <span class="text-center">© 2024 Infrench</span>
+      <div class="flex flex-col space-y-2 text-right">
+        <a href="/about" class="hover:underline">À propos</a>
+        <a href="/contact" class="hover:underline">Contact</a>
+      </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', (event) => {
-            const videos = document.querySelectorAll('video');
-            videos.forEach((video) => {
-                video.addEventListener('play', () => {
-                    videos.forEach((v) => {
-                        if (v !== video) {
-                            v.pause();
-                        }
-                    });
-                });
+      document.addEventListener("DOMContentLoaded", (event) => {
+        const videos = document.querySelectorAll("video");
+        videos.forEach((video) => {
+          video.addEventListener("play", () => {
+            videos.forEach((v) => {
+              if (v !== video) {
+                v.pause();
+              }
             });
+          });
         });
+      });
     </script>
-</body>
-
+  </body>
 </html>

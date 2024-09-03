@@ -1,16 +1,23 @@
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from flask_migrate import Migrate
-from flask_login import LoginManager
-from flask_wtf.csrf import CSRFProtect
 import os
 import binascii
+import logging
+from logging.handlers import RotatingFileHandler
+from flask import Flask
+from flask_login import LoginManager
+from flask_wtf.csrf import CSRFProtect
+from flask_mail import Mail
+from mongoengine import connect
+from app.models import User
+from dotenv import load_dotenv
+import moviepy.config as mp_config
+
+# Charger les variables d'environnement depuis le fichier .env
+load_dotenv()
 
 # Initialiser les extensions Flask
-db = SQLAlchemy()
-migrate = Migrate()
 login_manager = LoginManager()
 csrf = CSRFProtect()
+mail = Mail()
 
 def generate_secret_key():
     return binascii.hexlify(os.urandom(24)).decode()
@@ -21,31 +28,34 @@ def create_app():
     # Charger la configuration depuis un fichier de configuration
     app.config.from_object('config.Config')
 
-    # Configurer la clé secrète et l'URI de la base de données
-    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', generate_secret_key())
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///your_database.db')
-    app.config['UPLOAD_FOLDER'] = os.path.join(os.getcwd(), 'uploads')
+    # Configurer la clé secrète
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or generate_secret_key()
+
+    # Configurer les logs
+    configure_logging(app)
+
+    # Initialiser MongoEngine
+    connect(host=app.config['MONGO_URI'])
 
     # Initialiser les extensions avec l'application Flask
-    db.init_app(app)
-    migrate.init_app(app, db)
     login_manager.init_app(app)
     csrf.init_app(app)  # Initialiser CSRFProtect
+    mail.init_app(app)  # Initialiser Flask-Mail
     login_manager.login_view = 'auth.login'
 
+    # Configurer la fonction de chargement de l'utilisateur
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.objects(pk=user_id).first()
+
     with app.app_context():
-        from . import routes, models, auth  # Importer les modules nécessaires
-        db.create_all()
+        from . import routes, auth, admin  # Importer les modules nécessaires
 
-        # Importer le modèle User
-        from app.models import User
+        # Créer un utilisateur administrateur par défaut
+        create_default_admin()
 
-        # Créer un utilisateur admin par défaut s'il n'existe pas
-        if not User.query.filter_by(username='lecreateur').first():
-            admin_user = User(username='lecreateur', email='lecreateur@example.com', is_admin=True)
-            admin_user.set_password('yvonlemeileuradmin1234')
-            db.session.add(admin_user)
-            db.session.commit()
+    # Configurer ImageMagick pour MoviePy
+    configure_imagemagick()
 
     # Enregistrer les blueprints
     from app.routes import routes_bp
@@ -59,5 +69,34 @@ def create_app():
 
     return app
 
-# Importer les modèles pour s'assurer qu'ils sont correctement initialisés
-from app import models
+def configure_logging(app):
+    # Créer un gestionnaire de fichier rotatif pour les logs
+    if not os.path.exists('logs'):
+        os.makedirs('logs')
+    
+    file_handler = RotatingFileHandler('logs/app.log', maxBytes=10240, backupCount=10)
+    file_handler.setFormatter(logging.Formatter(
+        '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'
+    ))
+    file_handler.setLevel(logging.INFO)
+    
+    # Ajouter le gestionnaire de fichier à l'application
+    app.logger.addHandler(file_handler)
+    app.logger.setLevel(logging.INFO)
+    app.logger.info('Application startup')
+
+def configure_imagemagick():
+    # Spécifier le chemin vers le binaire d'ImageMagick
+    imagemagick_binary_path = r"C:\Program Files\ImageMagick-7.1.1-Q16-HDRI\magick.exe"
+    mp_config.change_settings({"IMAGEMAGICK_BINARY": imagemagick_binary_path})
+
+def create_default_admin():
+    if User.objects.count() == 0:
+        admin_user = User(
+            username='lecreateur',
+            email='lecreateur@example.com',  # Assurez-vous de fournir une adresse email valide
+            is_admin=True
+        )
+        admin_user.set_password('yvon1234')  # Utilisez la méthode pour hasher le mot de passe
+        admin_user.save()
+        print("Utilisateur administrateur par défaut créé.")

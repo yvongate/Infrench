@@ -1,0 +1,48 @@
+2024-08-16 22:49:29,249 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-16 22:49:41,307 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-16 22:54:00,108 INFO: Fichier téléchargé pour traitement avec API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:107]
+2024-08-16 22:55:17,780 ERROR: Erreur lors du traitement avec API : MoviePy Error: creation of None failed because of the following error:
+
+[WinError 2] Le fichier spécifié est introuvable.
+
+.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:117]
+2024-08-16 23:50:40,018 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-16 23:50:47,338 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-16 23:53:17,545 INFO: Fichier téléchargé pour traitement avec API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:107]
+2024-08-16 23:54:31,884 ERROR: Erreur lors du traitement avec API : MoviePy Error: creation of None failed because of the following error:
+
+[WinError 2] Le fichier spécifié est introuvable.
+
+.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:117]
+2024-08-18 13:44:27,921 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 13:44:44,575 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 13:47:04,363 INFO: Fichier téléchargé pour traitement avec API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:107]
+2024-08-18 13:48:23,677 ERROR: Erreur lors du traitement avec API : MoviePy Error: creation of None failed because of the following error:
+
+[WinError 2] Le fichier spécifié est introuvable.
+
+.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:117]
+2024-08-18 13:59:58,286 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 14:00:07,134 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 14:02:01,051 INFO: Fichier téléchargé pour traitement avec API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:107]
+2024-08-18 14:03:31,253 ERROR: Erreur lors du traitement avec API : Remote end closed connection without response [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:117]
+2024-08-18 14:08:11,686 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 14:08:21,911 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:82]
+2024-08-18 14:09:03,631 INFO: Fichier téléchargé pour traitement sans API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:131]
+2024-08-18 14:12:55,466 ERROR: Erreur lors du traitement sans API : MoviePy Error: creation of None failed because of the following error:
+
+[WinError 2] Le fichier spécifié est introuvable.
+
+.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:141]
+2024-08-18 21:27:37,457 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:86]
+2024-08-18 21:27:56,874 INFO: Application startup [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\__init__.py:86]
+2024-08-18 21:29:07,322 INFO: Fichier téléchargé pour traitement sans API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:131]
+2024-08-18 21:42:19,147 INFO: Vidéo traitée sans API : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:137]
+2024-08-18 21:43:06,874 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:43:06,933 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:43:06,971 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:43:07,143 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:44:19,376 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:53:01,282 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:53:01,306 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]
+2024-08-18 21:54:06,963 INFO: Demande de téléchargement pour le fichier : AI_Python_for_Beginners_Basics_of_AI_Python_Coding_-_DeepLearnin_traduction.mp4 [in c:\Users\Yvon\Desktop\VideoProcessorApp\app\routes.py:147]

@@ -1,26 +1,53 @@
-{% extends "layout.html" %}
-
-{% block title %}Dashboard Admin{% endblock %}
-
-{% block content %}
+{% extends "layout.html" %} {% block title %}Dashboard Admin{% endblock %} {%
+block content %}
 <div class="min-h-screen flex flex-col justify-center items-center bg-gray-100">
   <div class="bg-white max-w-4xl w-full mx-auto mt-10 p-6 shadow-md rounded-md">
     <div class="flex justify-between items-center mb-5">
       <h1 class="text-3xl font-bold">Tableau de Bord Admin</h1>
       <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        <button type="submit" class="p-2 bg-red-600 text-white rounded-md hover:bg-red-700 cursor-pointer">Déconnexion</button>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button
+          type="submit"
+          class="p-2 bg-red-600 text-white rounded-md hover:bg-red-700 cursor-pointer"
+        >
+          Déconnexion
+        </button>
       </form>
     </div>
-    <p class="mb-5">Bienvenue, {{ current_user.username }}. Vous êtes connecté en tant qu'administrateur.</p>
+    <p class="mb-5">
+      Bienvenue, {{ current_user.username }}. Vous êtes connecté en tant
+      qu'administrateur.
+    </p>
     <ul class="list-disc list-inside space-y-2">
-      <li><a href="{{ url_for('admin.user_list') }}" class="text-blue-600 hover:underline">Gérer les utilisateurs</a></li>
-      <li><a href="{{ url_for('admin.create_user') }}" class="text-blue-600 hover:underline">Créer un nouvel utilisateur</a></li>
-      <li><a href="{{ url_for('admin.stats') }}" class="text-blue-600 hover:underline">Voir les statistiques</a></li>
-      <li><a href="{{ url_for('admin.reports') }}" class="text-blue-600 hover:underline">Générer des rapports</a></li>
-      <li><a href="{{ url_for('admin.search_users') }}" class="text-blue-600 hover:underline">Rechercher et Filtrer les Utilisateurs</a></li>
-      
-      
+      <li>
+        <a
+          href="{{ url_for('admin.user_list') }}"
+          class="text-blue-600 hover:underline"
+          >Gérer les utilisateurs</a
+        >
+      </li>
+      <li>
+        <a
+          href="{{ url_for('admin.create_user') }}"
+          class="text-blue-600 hover:underline"
+          >Créer un nouvel utilisateur</a
+        >
+      </li>
+      <li>
+        <a
+          href="{{ url_for('admin.stats') }}"
+          class="text-blue-600 hover:underline"
+          >Voir les statistiques</a
+        >
+      </li>
+
+      <li>
+        <a
+          href="{{ url_for('admin.search_users') }}"
+          class="text-blue-600 hover:underline"
+          >Rechercher et Filtrer les Utilisateurs</a
+        >
+      </li>
     </ul>
   </div>
 </div>

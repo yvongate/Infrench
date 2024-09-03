@@ -25,8 +25,3 @@ if __name__ == '__main__':
         app.run(host='0.0.0.0', port=5000, debug=True)
     except Exception as e:
         print(f"Une erreur est survenue lors du démarrage de l'application : {e}")
-
-#un compte admin par defaut
-#username: yvontab
-#password: 1234
-

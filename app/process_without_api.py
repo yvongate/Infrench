@@ -32,10 +32,10 @@ def ensure_directory_exists(path):
     if not os.path.exists(path):
         os.makedirs(path)
 
-def create_subtitle_clips(subtitles, videosize, fontsize=20, font='Arial', color='white', bg_opacity=0.5):
+def create_subtitle_clips(subtitles, videosize, fontsize=24, font='Arial', color='white', bg_color='black', bg_opacity=0.75):
     subtitle_clips = []
-    max_width_fraction = 0.8  # Fraction of video width the subtitle box can take (80%)
-    min_width_fraction = 0.3  # Minimum width fraction for short subtitles
+    max_width_fraction = 0.9  # Make subtitle box width closer to video width
+    min_width_fraction = 0.4  # Increase minimum width for short subtitles
     for subtitle in subtitles:
         start_time = time_to_seconds(subtitle.start)
         end_time = time_to_seconds(subtitle.end)
@@ -51,12 +51,14 @@ def create_subtitle_clips(subtitles, videosize, fontsize=20, font='Arial', color
             fontsize=fontsize,
             font=font,
             color=color,
-            bg_color='black',
+            bg_color=bg_color,
             size=(video_width * box_width_fraction, None),
             method='caption'
         ).set_opacity(bg_opacity).set_start(start_time).set_duration(duration)
+
+        # Place subtitles closer to the bottom of the screen
         subtitle_x_position = 'center'
-        subtitle_y_position = video_height * 4 / 5
+        subtitle_y_position = video_height * 0.88
         text_position = (subtitle_x_position, subtitle_y_position)
         subtitle_clips.append(text_clip.set_position(text_position))
     return subtitle_clips

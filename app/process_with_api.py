@@ -5,14 +5,15 @@ from moviepy.editor import VideoFileClip, TextClip, CompositeVideoClip
 import pysrt
 from mtranslate import translate
 import assemblyai as aai
+import subprocess
 
 def time_to_seconds(time_obj):
     return time_obj.hours * 3600 + time_obj.minutes * 60 + time_obj.seconds + time_obj.milliseconds / 1000
 
-def create_subtitle_clips(subtitles, videosize, fontsize=15, font='Arial', color='white', bg_opacity=0.5):
+def create_subtitle_clips(subtitles, videosize, fontsize=24, font='Arial', color='white', bg_color='black', bg_opacity=0.75):
     subtitle_clips = []
-    max_width_fraction = 0.8  # Fraction of video width the subtitle box can take (80%)
-    min_width_fraction = 0.3  # Minimum width fraction for short subtitles
+    max_width_fraction = 0.9  # Make subtitle box width closer to video width
+    min_width_fraction = 0.4  # Increase minimum width for short subtitles
     for subtitle in subtitles:
         start_time = time_to_seconds(subtitle.start)
         end_time = time_to_seconds(subtitle.end)
@@ -28,21 +29,35 @@ def create_subtitle_clips(subtitles, videosize, fontsize=15, font='Arial', color
             fontsize=fontsize,
             font=font,
             color=color,
-            bg_color='black',
+            bg_color=bg_color,
             size=(video_width * box_width_fraction, None),
             method='caption'
         ).set_opacity(bg_opacity).set_start(start_time).set_duration(duration)
+
+        # Place subtitles closer to the bottom of the screen
         subtitle_x_position = 'center'
-        subtitle_y_position = video_height * 4 / 5
+        subtitle_y_position = video_height * 0.88
         text_position = (subtitle_x_position, subtitle_y_position)
         subtitle_clips.append(text_clip.set_position(text_position))
     return subtitle_clips
+
 
 def translate_to_french(text):
     return translate(text, "fr")
 
 def ensure_directory_exists(path):
     os.makedirs(path, exist_ok=True)
+
+def reencode_video(input_path, output_path):
+    command = [
+        'ffmpeg',
+        '-i', input_path,
+        '-c:v', 'libx264',
+        '-c:a', 'aac',
+        '-strict', '-2',
+        output_path
+    ]
+    subprocess.run(command, check=True)
 
 def process_with_api(video_path, output_path, api_key):
     # Configurer le niveau de journalisation
@@ -79,12 +94,18 @@ def process_with_api(video_path, output_path, api_key):
         subtitle_clips = create_subtitle_clips(subtitles, video.size)
         final_clip = CompositeVideoClip([video] + subtitle_clips)
 
+        temp_output_path = f"temp_video_{current_time}.mp4"
         output_dir = os.path.dirname(output_path)
         ensure_directory_exists(output_dir)
 
-        final_clip.write_videofile(output_path, codec='libx264', fps=video.fps)
+        final_clip.write_videofile(temp_output_path, codec='libx264', fps=video.fps)
+
+        # Réencoder la vidéo pour garantir la compatibilité avec Safari mobile
+        reencode_video(temp_output_path, output_path)
 
         os.remove(wav_filename)
         os.remove(srt_filename)
+        os.remove(temp_output_path)
     else:
         raise ValueError("No subtitles were generated.")
+

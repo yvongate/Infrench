@@ -1,61 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <title>Se connecter - Infrench</title>
-    <style>
-        .container {
-            max-width: 400px;
-            margin: auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <title>Connexion - Infrench</title>
+  </head>
 
-        @media (min-width: 768px) {
-            .container {
-                max-width: 500px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="bg-gray-100 min-h-screen flex flex-col justify-center items-center">
-        <header class="bg-blue-600 text-white py-4 w-full">
-            <div class="max-w-lg mx-auto">
-                <h1 class="text-2xl font-bold text-center">Se connecter - Video Processor App</h1>
-            </div>
-        </header>
+  <body class="bg-white flex flex-col min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+    >
+      <div class="flex items-center">
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="Logo"
+          class="h-11"
+        />
+        <span class="ml-2 font-bold text-2xl">Infrench</span>
+      </div>
+      <div class="flex space-x-4">
+        <a
+          href="/how_to_use_and_improve_english"
+          class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
+          >Comment utiliser?</a
+        >
+        <a
+          href="/pricing"
+          class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition"
+          >Tarifs</a
+        >
+      </div>
+    </header>
 
-        <main class="container mt-10 p-4">
-            <h2 class="text-3xl font-bold mb-5 text-center">Se connecter</h2>
-            <form method="POST" action="{{ url_for('auth.login') }}" class="space-y-4">
-                {{ form.hidden_tag() }}
-                <div>
-                    <label for="username" class="block text-left">{{ form.username.label }}</label>
-                    {{ form.username(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    <label for="password" class="block text-left">{{ form.password.label }}</label>
-                    {{ form.password(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div class="flex items-center">
-                    {{ form.remember_me() }}
-                    <label for="remember_me" class="ml-2">{{ form.remember_me.label }}</label>
-                </div>
-                <div>
-                    <input type="submit" value="Se connecter" class="p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer w-full">
-                </div>
-            </form>
-        </main>
+    <!-- Main content -->
+    <main class="flex-grow flex items-center justify-center">
+      <div
+        class="max-w-sm mx-auto p-6 bg-gray-100 rounded-lg shadow-md text-center"
+      >
+        <h1 class="text-4xl font-extrabold mb-10 text-blue-600">Connexion</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div class="mb-4">
+          {% for category, message in messages %}
+          <div
+            class="p-3 bg-red-100 border border-red-400 text-red-700 rounded-md"
+          >
+            {{ message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+        <form
+          method="POST"
+          action="{{ url_for('auth.login') }}"
+          class="space-y-4"
+        >
+          {{ form.hidden_tag() }}
+          <div>
+            <label for="email" class="block text-left"
+              >{{ form.email.label }}</label
+            >
+            {{ form.email(size=32, class_="w-full p-2 border border-gray-300
+            rounded-md") }}
+          </div>
+          <div>
+            <label for="password" class="block text-left"
+              >{{ form.password.label }}</label
+            >
+            {{ form.password(size=32, class_="w-full p-2 border border-gray-300
+            rounded-md") }}
+          </div>
+          <div>{{ form.remember_me() }} {{ form.remember_me.label }}</div>
+          <div>
+            <input
+              type="submit"
+              value="Se connecter"
+              class="w-full p-3 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition cursor-pointer"
+            />
+          </div>
+        </form>
+        <a href="{{ url_for('auth.forgot_password') }}"
+          >Mot de passe oublié ?</a
+        >
+      </div>
+    </main>
 
-        <footer class="bg-blue-600 text-white py-4 mt-auto w-full">
-            <div class="max-w-lg mx-auto text-center">© 2024 Infrench</div>
-        </footer>
-    </div>
-</body>
+    <!-- Footer -->
+    <footer
+      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+    >
+      <div class="flex space-x-4">
+        <a href="https://www.instagram.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='ig2.png') }}"
+            alt="Instagram"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='fb2.png') }}"
+            alt="Facebook"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='wha2.png') }}"
+            alt="WhatsApp"
+            class="h-8 w-8"
+          />
+        </a>
+      </div>
+      <span class="text-center">© 2024 Infrench</span>
+      <div class="flex flex-col space-y-2 text-right">
+        <a href="/about" class="hover:underline">À propos</a>
+        <a href="/contact" class="hover:underline">Contact</a>
+      </div>
+    </footer>
+  </body>
 </html>

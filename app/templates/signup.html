@@ -1,55 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <title>Inscription - Infrench</title>
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <title>Créer un compte - Infrench</title>
-</head>
+  <body class="bg-white flex flex-col min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+    >
+      <div class="flex items-center">
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="Logo"
+          class="h-11"
+        />
+        <span class="ml-2 font-bold text-2xl">Infrench</span>
+      </div>
+      <div class="flex space-x-4">
+        <a
+          href="/how_to_use_and_improve_english"
+          class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
+          >Comment utiliser?</a
+        >
+        <a
+          href="/pricing"
+          class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition"
+          >Tarifs</a
+        >
+      </div>
+    </header>
 
-<body class="bg-gray-100">
-    <div class="min-h-screen flex flex-col justify-center items-center">
-        <header class="bg-blue-600 text-white w-full py-4">
-            <div class="max-w-4xl mx-auto text-center">
-                <h1 class="text-2xl font-bold">Créer un compte - Infrench</h1>
-            </div>
-        </header>
+    <!-- Main content -->
+    <main class="flex-grow flex items-center justify-center">
+      <div
+        class="max-w-sm mx-auto p-6 bg-gray-100 rounded-lg shadow-md text-center"
+      >
+        <h1 class="text-4xl font-extrabold mb-10 text-blue-600">Inscription</h1>
+        <form
+          method="post"
+          action="{{ url_for('auth.signup') }}"
+          id="signup-form"
+          class="space-y-4"
+        >
+          {{ signup_form.hidden_tag() }}
+          <div>
+            <label for="username" class="block text-left mb-2"
+              >{{ signup_form.username.label }}</label
+            >
+            {{ signup_form.username(class_="w-full p-2 border border-gray-300
+            rounded-md") }}
+          </div>
+          <div>
+            <label for="email" class="block text-left mb-2"
+              >{{ signup_form.email.label }}</label
+            >
+            {{ signup_form.email(class_="w-full p-2 border border-gray-300
+            rounded-md") }}
+          </div>
+          <div>
+            <label for="password" class="block text-left mb-2"
+              >{{ signup_form.password.label }}</label
+            >
+            {{ signup_form.password(class_="w-full p-2 border border-gray-300
+            rounded-md") }}
+            <p id="password-help" class="text-sm text-gray-500">
+              Le mot de passe doit contenir au moins 8 caractères, dont une
+              majuscule et un chiffre.
+            </p>
+          </div>
+          <div>
+            <label for="confirm_password" class="block text-left mb-2"
+              >{{ signup_form.confirm_password.label }}</label
+            >
+            {{ signup_form.confirm_password(class_="w-full p-2 border
+            border-gray-300 rounded-md") }}
+          </div>
+          <div id="error-message" class="text-red-600"></div>
+          <div>
+            {{ signup_form.submit(class_="w-full p-3 bg-blue-600 text-white
+            rounded-md hover:bg-blue-700 cursor-pointer") }}
+          </div>
+        </form>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div class="mt-4">
+          {% for category, message in messages %}
+          <div
+            class="flash {{ category }} text-{{ 'green' if category == 'success' else 'red' }}-600"
+          >
+            {{ message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+      </div>
+    </main>
 
-        <main class="max-w-4xl w-full mx-auto mt-10 p-6 bg-white shadow-md rounded-md">
-            {% extends "layout.html" %}
-            {% block content %}
-            <h2 class="text-3xl font-bold mb-5 text-center">Créer un compte</h2>
-            <form method="POST" action="{{ url_for('auth.signup') }}" class="space-y-4">
-                {{ form.hidden_tag() }}
-                <div>
-                    <label for="username" class="block text-left">{{ form.username.label }}</label>
-                    {{ form.username(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    <label for="email" class="block text-left">{{ form.email.label }}</label>
-                    {{ form.email(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    <label for="password" class="block text-left">{{ form.password.label }}</label>
-                    {{ form.password(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    <label for="confirm_password" class="block text-left">{{ form.confirm_password.label }}</label>
-                    {{ form.confirm_password(size=32, class_="w-full p-2 border border-gray-300 rounded-md") }}
-                </div>
-                <div>
-                    <input type="submit" value="Sign Up" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">
-                </div>
-            </form>
-            {% endblock %}
-        </main>
+    <!-- Footer -->
+    <footer
+      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+    >
+      <div class="flex space-x-4">
+        <a href="https://www.instagram.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='ig2.png') }}"
+            alt="Instagram"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='fb2.png') }}"
+            alt="Facebook"
+            class="h-8 w-8"
+          />
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='wha2.png') }}"
+            alt="WhatsApp"
+            class="h-8 w-8"
+          />
+        </a>
+      </div>
+      <span class="text-center">© 2024 Infrench</span>
+      <div class="flex flex-col space-y-2 text-right">
+        <a href="/about" class="hover:underline">À propos</a>
+        <a href="/contact" class="hover:underline">Contact</a>
+      </div>
+    </footer>
 
-        <footer class="bg-blue-600 text-white w-full py-4 mt-auto">
-            <div class="max-w-4xl mx-auto text-center">© 2024 Infrench</div>
-        </footer>
-    </div>
-</body>
+    <script>
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", function (event) {
+          const password = document.getElementById(
+            "{{ signup_form.password.id }}"
+          ).value;
+          const confirmPassword = document.getElementById(
+            "{{ signup_form.confirm_password.id }}"
+          ).value;
+          const errorMessage = document.getElementById("error-message");
 
+          const passwordRegex = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
+
+          console.log("Password:", password);
+          console.log("Confirm Password:", confirmPassword);
+
+          if (!password.match(passwordRegex)) {
+            event.preventDefault();
+            errorMessage.textContent =
+              "Le mot de passe doit contenir au moins 8 caractères, dont une majuscule et un chiffre.";
+          } else if (password !== confirmPassword) {
+            event.preventDefault();
+            errorMessage.textContent =
+              "Les mots de passe ne correspondent pas.";
+          } else {
+            errorMessage.textContent = "";
+          }
+        });
+    </script>
+  </body>
 </html>

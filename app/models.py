@@ -1,20 +1,20 @@
 from datetime import datetime
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
-from app import db, login_manager
+from mongoengine import Document, fields
+from bson import ObjectId
 
-class User(UserMixin, db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(64), unique=True, nullable=False)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-    password_hash = db.Column(db.String(128), nullable=False)
-    is_admin = db.Column(db.Boolean, default=False)
-    creation_date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
-    last_login = db.Column(db.DateTime)
-    videos = db.relationship('Video', backref='uploader', lazy=True)
-    activities = db.relationship('Activity', backref='user', lazy=True)
-   
-    videos_processed = db.relationship('VideoProcessed', backref='processor', lazy=True)
+class User(Document, UserMixin):
+    username = fields.StringField(max_length=64, unique=True, required=True)
+    email = fields.EmailField(max_length=120, unique=True, required=True)
+    password_hash = fields.StringField(max_length=256, required=True)
+    is_admin = fields.BooleanField(default=False)
+    is_verified = fields.BooleanField(default=False)
+    creation_date = fields.DateTimeField(default=datetime.utcnow)
+    last_login = fields.DateTimeField()
+    videos = fields.ListField(fields.ReferenceField('Video'))
+    activities = fields.ListField(fields.ReferenceField('Activity'))
+    videos_processed = fields.ListField(fields.ReferenceField('VideoProcessed'))
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
@@ -22,41 +22,50 @@ class User(UserMixin, db.Model):
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 
-    def __repr__(self):
-        return f'<User {self.username}>'
+    def to_dict(self):
+        return {
+            'id': str(self.id),
+            'username': self.username,
+            'email': self.email,
+            'is_verified': self.is_verified,
+            'password_hash': self.password_hash,
+            'is_admin': self.is_admin,
+            'creation_date': self.creation_date,
+            'last_login': self.last_login
+        }
 
-class Video(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    original_filename = db.Column(db.String(128), nullable=False)
-    filename = db.Column(db.String(128), nullable=False)
-    upload_date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    def __repr__(self):
+        return f'<User {self.email}>'
+
+class Video(Document):
+    original_filename = fields.StringField(max_length=128, required=True)
+    filename = fields.StringField(max_length=128, required=True)
+    upload_date = fields.DateTimeField(default=datetime.utcnow)
+    user_id = fields.ReferenceField(User, required=True)
 
     def __repr__(self):
         return f'<Video {self.filename}>'
 
-class Activity(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    action = db.Column(db.String(128), nullable=False)
-    timestamp = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+class Activity(Document):
+    action = fields.StringField(max_length=128, required=True)
+    timestamp = fields.DateTimeField(default=datetime.utcnow)
+    user_id = fields.ReferenceField(User, required=True)
 
     def __repr__(self):
         return f'<Activity {self.action}>'
 
-
-
-class VideoProcessed(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    original_filename = db.Column(db.String(128), nullable=False)
-    translated_filename = db.Column(db.String(128), nullable=False)
-    timestamp = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
-    processor_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+class VideoProcessed(Document):
+    original_filename = fields.StringField(max_length=128, required=True)
+    translated_filename = fields.StringField(max_length=128, required=True)
+    timestamp = fields.DateTimeField(default=datetime.utcnow)
+    processor_id = fields.ReferenceField(User, required=True)
 
     def __repr__(self):
         return f'<VideoProcessed {self.translated_filename}>'
 
-
-@login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    try:
+        user_data = User.objects.get(id=ObjectId(user_id))
+        return user_data
+    except User.DoesNotExist:
+        return None
