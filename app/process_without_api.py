@@ -8,12 +8,12 @@ from datetime import timedelta
 from pydub import AudioSegment
 from concurrent.futures import ThreadPoolExecutor
 import logging
+import subprocess
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
-
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)  # Set this to DEBUG for more detailed logs, WARNING to reduce verbosity
+logger.setLevel(logging.DEBUG)
 
 def to_subrip_time(seconds):
     hours = int(seconds // 3600)
@@ -31,6 +31,24 @@ def translate_to_french(text):
 def ensure_directory_exists(path):
     if not os.path.exists(path):
         os.makedirs(path)
+
+def add_suffix_to_filename(filename, suffix):
+    """Ajoute un suffixe au nom du fichier avant l'extension."""
+    name, ext = os.path.splitext(filename)
+    return f"{name}_{suffix}{ext}"
+
+def reencode_video(input_video, output_video):
+    """
+    Utilise FFmpeg pour réencoder la vidéo en utilisant le codec h264 pour la vidéo et aac pour l'audio.
+    """
+    try:
+        # Commande FFmpeg pour réencoder la vidéo avec les bons codecs
+        command = ['ffmpeg', '-i', input_video, '-vcodec', 'h264', '-acodec', 'aac', '-strict', '-2', output_video]
+        subprocess.run(command, check=True)
+        logger.info(f"Vidéo réencodée avec succès: {output_video}")
+    except subprocess.CalledProcessError as e:
+        logger.error(f"Erreur lors du réencodage de la vidéo avec FFmpeg: {str(e)}")
+        raise
 
 def create_subtitle_clips(subtitles, videosize, fontsize=24, font='Arial', color='white', bg_color='black', bg_opacity=0.75):
     subtitle_clips = []
@@ -137,15 +155,20 @@ def process_without_api(video_path, output_path):
     subtitle_clips = create_subtitle_clips(subtitles, video.size)
     final_clip = CompositeVideoClip([video] + subtitle_clips)
     
-    output_dir = os.path.dirname(output_path)
-    ensure_directory_exists(output_dir)
+    # Save video with subtitles
+    temp_output_path = add_suffix_to_filename(output_path, "temp")
+    ensure_directory_exists(os.path.dirname(temp_output_path))
+    final_clip.write_videofile(temp_output_path, codec='libx264', fps=video.fps, preset='fast')
     
-    final_clip.write_videofile(output_path, codec='libx264', fps=video.fps, preset='fast')
+    # Reencode video
+    reencode_video(temp_output_path, output_path)
     
+    # Remove temporary files
+    os.remove(temp_output_path)
     os.remove(wav_filename)
     os.remove(final_srt_filename)
 
 if __name__ == "__main__":
     video_path = "path_to_your_video.mp4"
-    output_path = "path_to_output_video.mp4"
+    output_path = "path_to_output_video_traduction.mp4"
     process_without_api(video_path, output_path)

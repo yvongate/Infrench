@@ -1,172 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
       rel="stylesheet"
     />
     <title>Inscription - Infrench</title>
+    <style>
+      .btn-primary {
+        background-color: #2563eb;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        transition: background-color 0.3s;
+      }
+      .btn-primary:hover {
+        background-color: #1d4ed8;
+      }
+
+      .btn-purple {
+        background-color: #800080;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        transition: background-color 0.3s;
+      }
+      .btn-purple:hover {
+        background-color: #6a006a;
+      }
+
+      .btn-secondary {
+        background-color: #4f46e5;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+      }
+
+      .input-field {
+        border: 2px solid #2563eb;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        width: 100%;
+      }
+
+      .main-container {
+        background-color: #ffffff;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .header,
+      .footer {
+        background-color: #2563eb;
+      }
+    </style>
   </head>
 
-  <body class="bg-white flex flex-col min-h-screen">
+  <body class="bg-gray-100 flex flex-col min-h-screen">
     <!-- Header -->
     <header
-      class="bg-blue-300 text-white p-4 flex justify-between items-center"
+      class="header text-white p-4 flex flex-col sm:flex-row justify-between items-center"
     >
-      <div class="flex items-center">
+      <div class="flex items-center mb-4 sm:mb-0">
         <img
-          src="{{ url_for('static', filename='logo.png') }}"
-          alt="Logo"
+          src="{{ url_for('static', filename='logo2.png') }}"
+          alt="Logo Infrench"
           class="h-11"
         />
         <span class="ml-2 font-bold text-2xl">Infrench</span>
       </div>
-      <div class="flex space-x-4">
-        <a
-          href="/how_to_use_and_improve_english"
-          class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
-          >Comment utiliser?</a
-        >
-        <a
-          href="/pricing"
-          class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition"
-          >Tarifs</a
-        >
-      </div>
     </header>
 
-    <!-- Main content -->
-    <main class="flex-grow flex items-center justify-center">
-      <div
-        class="max-w-sm mx-auto p-6 bg-gray-100 rounded-lg shadow-md text-center"
-      >
-        <h1 class="text-4xl font-extrabold mb-10 text-blue-600">Inscription</h1>
+    <main class="flex-grow flex items-center justify-center p-4">
+      <div class="main-container w-full max-w-md">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-8">
+          Inscription
+        </h1>
+
         <form
           method="post"
           action="{{ url_for('auth.signup') }}"
-          id="signup-form"
-          class="space-y-4"
+          class="space-y-4 text-left"
         >
           {{ signup_form.hidden_tag() }}
           <div>
-            <label for="username" class="block text-left mb-2"
-              >{{ signup_form.username.label }}</label
-            >
-            {{ signup_form.username(class_="w-full p-2 border border-gray-300
-            rounded-md") }}
+            <label for="username" class="block text-left font-semibold mb-2">Nom d'utilisateur</label>
+            {{ signup_form.username(class_="form-input w-full",
+            placeholder="Votre nom d'utilisateur") }}
           </div>
           <div>
-            <label for="email" class="block text-left mb-2"
-              >{{ signup_form.email.label }}</label
-            >
-            {{ signup_form.email(class_="w-full p-2 border border-gray-300
-            rounded-md") }}
+            <label for="email" class="block text-left font-semibold mb-2">Email</label>
+            {{ signup_form.email(class_="form-input w-full", placeholder="Votre
+            email") }}
           </div>
           <div>
-            <label for="password" class="block text-left mb-2"
-              >{{ signup_form.password.label }}</label
-            >
-            {{ signup_form.password(class_="w-full p-2 border border-gray-300
-            rounded-md") }}
-            <p id="password-help" class="text-sm text-gray-500">
-              Le mot de passe doit contenir au moins 8 caractères, dont une
-              majuscule et un chiffre.
-            </p>
+            <label for="password" class="block text-left font-semibold mb-2">Mot de passe</label>
+            {{ signup_form.password(class_="form-input w-full",
+            placeholder="Votre mot de passe") }}
           </div>
           <div>
-            <label for="confirm_password" class="block text-left mb-2"
-              >{{ signup_form.confirm_password.label }}</label
+            <label for="confirm_password" class="block text-left font-semibold mb-2"
+              >Confirmez le mot de passe</label
             >
-            {{ signup_form.confirm_password(class_="w-full p-2 border
-            border-gray-300 rounded-md") }}
+            {{ signup_form.confirm_password(class_="form-input w-full",
+            placeholder="Confirmez votre mot de passe") }}
           </div>
-          <div id="error-message" class="text-red-600"></div>
           <div>
-            {{ signup_form.submit(class_="w-full p-3 bg-blue-600 text-white
-            rounded-md hover:bg-blue-700 cursor-pointer") }}
+            <input
+              type="submit"
+              value="Inscription"
+              class="w-full btn-primary cursor-pointer"
+            />
           </div>
         </form>
-        {% with messages = get_flashed_messages(with_categories=true) %} {% if
-        messages %}
-        <div class="mt-4">
-          {% for category, message in messages %}
-          <div
-            class="flash {{ category }} text-{{ 'green' if category == 'success' else 'red' }}-600"
-          >
-            {{ message }}
-          </div>
-          {% endfor %}
-        </div>
-        {% endif %} {% endwith %}
+
+        <a href="/" class="btn-secondary block w-full mt-4 text-center"
+          >Retour à l'accueil</a
+        >
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer
-      class="bg-blue-300 text-white p-4 flex justify-between items-center"
-    >
-      <div class="flex space-x-4">
-        <a href="https://www.instagram.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='ig2.png') }}"
-            alt="Instagram"
-            class="h-8 w-8"
+   <!-- Footer -->
+   <footer class="footer text-white p-4 flex justify-between items-center">
+    <div class="flex items-center space-x-0.5">
+      <img
+        src="{{ url_for('static', filename='logo2.png') }}"
+        alt="Logo Infrench"
+        class="h-8"
+      />
+      <span class="font-bold">© 2024 Infrench</span>
+    </div>
+    <div class="flex space-x-4 mt-4 md:mt-0"></div>
+      <a href="https://www.instagram.com" target="_blank">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current"
+        >
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.33 3.608 1.305.975.976 1.243 2.243 1.305 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.33 2.633-1.305 3.608-.976.975-2.243 1.243-3.608 1.305-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.33-3.608-1.305-.975-.976-1.243-2.243-1.305-3.608-.058-1.265-.07-1.645-.07-4.849s.012-3.584.07-4.849c.062-1.366.33-2.633 1.305-3.608.976-.975 2.243-1.243 3.608-1.305 1.265-.058 1.645-.07 4.849-.07zm0-2.163c-3.257 0-3.667.012-4.947.072-1.597.074-3.01.34-4.097 1.427-1.087 1.087-1.353 2.5-1.427 4.097-.06 1.28-.072 1.69-.072 4.947s.012 3.667.072 4.947c.074 1.597.34 3.01 1.427 4.097 1.087 1.087 2.5 1.353 4.097 1.427 1.28.06 1.69.072 4.947.072s3.667-.012 4.947-.072c1.597-.074 3.01-.34 4.097-1.427 1.087-1.087 1.353-2.5 1.427-4.097.06-1.28.072-1.69.072-4.947s-.012-3.667-.072-4.947c-.074-1.597-.34-3.01-1.427-4.097-1.087-1.087-2.5-1.353-4.097-1.427-1.28-.06-1.69-.072-4.947-.072zm0 5.838c-3.407 0-6.163 2.756-6.163 6.163s2.756 6.163 6.163 6.163 6.163-2.756 6.163-6.163-2.756-6.163-6.163-6.163zm0 10.163c-2.211 0-4-1.789-4-4s1.789-4 4-4 4 1.789 4 4-1.789 4-4 4zm6.406-11.845c-.796 0-1.441-.646-1.441-1.441s.646-1.441 1.441-1.441 1.441.646 1.441 1.441-.646 1.441-1.441 1.441z"
           />
-        </a>
-        <a href="https://www.facebook.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='fb2.png') }}"
-            alt="Facebook"
-            class="h-8 w-8"
+        </svg>
+      </a>
+
+      <a href="https://www.whatsapp.com" target="_blank">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current"
+        >
+          <path
+            d="M12 2.163c5.441 0 9.837 4.396 9.837 9.837 0 5.439-4.396 9.837-9.837 9.837s-9.837-4.398-9.837-9.837c0-5.441 4.396-9.837 9.837-9.837zm0-2.163c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-1.832 18.46c-1.287-.068-2.46-.44-3.537-1.078-.553-.339-1.01-.758-1.377-1.292l-.866-1.351.597-2.302 1.507.095c.426.033.781.39.947.833.113.29.282.568.508.83.31.35.7.61 1.148.713.345.079.689.146 1.034.209.532.112 1.074.245 1.625.39.13.035.27.065.408.108.091.028.189.039.271-.008.288-.165.507-.452.738-.717.075-.085.144-.179.204-.276.097-.154.086-.344-.005-.504l-.383-.646c-.065-.11-.101-.224-.089-.348.056-.524.216-1.042.389-1.552.065-.19.03-.382-.071-.54-.249-.385-.524-.751-.825-1.104-.383-.442-.758-.903-1.143-1.352-.227-.275-.441-.564-.659-.847-.06-.075-.148-.115-.247-.114-.304.006-.583.177-.798.405-.26.28-.516.563-.775.845-.2.218-.396.441-.59.662-.094.107-.202.159-.328.159l-.963-.002c-.25 0-.424-.14-.544-.351-.117-.21-.258-.404-.392-.605-.198-.302-.452-.576-.779-.716-.457-.195-.934-.279-1.419-.258-.394.017-.741.203-1.029.499-.197.207-.334.454-.414.735-.175.629-.166 1.26.014 1.883.175.614.459 1.193.855 1.731.738 1.012 1.707 1.737 2.846 2.185 1.158.458 2.374.667 3.644.663.622-.002 1.222-.137 1.77-.419.708-.354 1.296-.835 1.807-1.467.139-.173.267-.355.384-.544.13-.208.271-.412.389-.63.07-.129.197-.206.344-.219.315-.03.628-.06.943-.085.206-.016.412-.033.618-.05.321-.027.65-.053.968-.076.396-.029.792-.064 1.184-.147.056-.011.113-.008.168.01.274.084.442.352.468.644.024.263-.063.5-.225.716-.286.389-.588.76-.893 1.134-.233.292-.475.579-.73.859-.293.315-.589.627-.894.932-.337.337-.676.673-1.02 1.008-.649.639-1.33 1.218-2.084 1.698-1.293.845-2.66 1.483-4.116 1.748-.57.098-1.144.142-1.72.132z"
           />
-        </a>
-        <a href="https://www.whatsapp.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='wha2.png') }}"
-            alt="WhatsApp"
-            class="h-8 w-8"
-          />
-        </a>
-      </div>
-      <span class="text-center">© 2024 Infrench</span>
-      <div class="flex flex-col space-y-2 text-right">
-        <a href="/about" class="hover:underline">À propos</a>
-        <a href="/contact" class="hover:underline">Contact</a>
-      </div>
-    </footer>
+        </svg>
+      </a>
+    </div>
 
-    <script>
-      document
-        .getElementById("signup-form")
-        .addEventListener("submit", function (event) {
-          const password = document.getElementById(
-            "{{ signup_form.password.id }}"
-          ).value;
-          const confirmPassword = document.getElementById(
-            "{{ signup_form.confirm_password.id }}"
-          ).value;
-          const errorMessage = document.getElementById("error-message");
-
-          const passwordRegex = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
-
-          console.log("Password:", password);
-          console.log("Confirm Password:", confirmPassword);
-
-          if (!password.match(passwordRegex)) {
-            event.preventDefault();
-            errorMessage.textContent =
-              "Le mot de passe doit contenir au moins 8 caractères, dont une majuscule et un chiffre.";
-          } else if (password !== confirmPassword) {
-            event.preventDefault();
-            errorMessage.textContent =
-              "Les mots de passe ne correspondent pas.";
-          } else {
-            errorMessage.textContent = "";
-          }
-        });
-    </script>
+    
+  </footer>
   </body>
 </html>

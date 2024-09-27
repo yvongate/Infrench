@@ -1,83 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
     <title>Comment utiliser et améliorer votre anglais - Infrench</title>
-</head>
+    <style>
+      .btn-primary {
+        background-color: #2563eb;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        transition: background-color 0.3s;
+      }
 
-<body class="bg-gray-100">
-    <div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-        <h1 class="text-4xl font-extrabold mb-6 text-blue-600">Comment utiliser et améliorer votre anglais</h1>
-        <div class="text-lg space-y-6">
+      .btn-primary:hover {
+        background-color: #1d4ed8;
+      }
 
-            <h2 class="text-3xl font-bold mb-4">Comment utiliser Infrench</h2>
-            <p>Bienvenue sur Infrench ! Voici un guide rapide pour vous aider à démarrer :</p>
+      .header,
+      .footer {
+        background-color: #2563eb;
+      }
+    </style>
+  </head>
 
-            <h3 class="text-2xl font-semibold">Étape 1 : Inscription</h3>
-            <p>Si vous êtes un nouvel utilisateur, commencez par vous inscrire en cliquant sur le bouton "Inscription" sur la page d'accueil.</p>
+  <body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="header text-white p-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <img
+          src="{{ url_for('static', filename='logo2.png') }}"
+          alt="Logo"
+          class="h-8 sm:h-11"
+        />
+        <span class="ml-2 font-bold text-lg sm:text-2xl">Infrench</span>
+      </div>
+      <a href="/" class="btn-primary text-sm sm:text-base"
+        >Retour à l'accueil</a
+      >
+    </header>
 
-            <h3 class="text-2xl font-semibold">Étape 2 : Connexion</h3>
-            <p>Une fois inscrit, connectez-vous à votre compte en utilisant le bouton "Connexion".</p>
+    <main
+      class="container mx-auto mt-10 p-6 bg-white rounded-md shadow-md flex-grow"
+    >
+      <h1
+        class="text-3xl sm:text-4xl font-extrabold mb-6 text-blue-600 text-center sm:text-left"
+      >
+        Comment utiliser et améliorer votre anglais
+      </h1>
+      <div class="text-base sm:text-lg space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">
+          Comment utiliser Infrench
+        </h2>
+        <p>
+          Bienvenue sur Infrench ! Voici un guide rapide pour vous aider à
+          démarrer :
+        </p>
 
-            <h3 class="text-2xl font-semibold">Étape 3 : Téléchargement de vidéos</h3>
-            <p>Après vous être connecté, vous pouvez télécharger vos vidéos en utilisant l'interface de téléchargement.</p>
+        <h3 class="text-xl sm:text-2xl font-semibold">Étape 1 : Inscription</h3>
+        <p>
+          Si vous êtes un nouvel utilisateur, commencez par vous inscrire en
+          cliquant sur le bouton "Inscription" sur la page d'accueil.
+        </p>
 
-            <h3 class="text-2xl font-semibold">Étape 4 : Traitement des vidéos</h3>
-            <p>Vous avez deux options pour traiter vos vidéos :</p>
+        <h3 class="text-xl sm:text-2xl font-semibold">Étape 2 : Connexion</h3>
+        <p>
+          Une fois inscrit, connectez-vous à votre compte en utilisant le bouton
+          "Connexion".
+        </p>
 
-            <h4 class="text-xl font-semibold">Traitement avec API</h4>
-            <p>Pour utiliser cette méthode, vous devez :</p>
-            <ol class="list-decimal list-inside pl-4 space-y-2">
-                <li>Aller sur le site <a href="https://www.assemblyai.com/" class="text-blue-600 underline" target="_blank">AssemblyAI</a> et créer un compte.</li>
-                <li>Récupérer votre clé API après vous être inscrit. Vous avez droit à 100 heures de transcription de vidéos gratuite.</li>
-                <li>Revenir sur notre application et entrer votre clé API dans l'interface de traitement.</li>
-                <li>Commencer le traitement de vos vidéos en utilisant les options disponibles.</li>
-            </ol>
+        <h3 class="text-xl sm:text-2xl font-semibold">
+          Étape 3 : Téléchargement de vidéos
+        </h3>
+        <p>
+          Après vous être connecté, vous pouvez télécharger vos vidéos en
+          utilisant l'interface de téléchargement.
+        </p>
 
-            <h4 class="text-xl font-semibold">Traitement sans API</h4>
-            <p>Cette méthode est illimitée et vous permet de traiter vos vidéos directement sur notre application sans nécessiter de clé API. Il vous suffit de télécharger votre vidéo et de choisir les options de traitement souhaitées.</p>
+        <h3 class="text-xl sm:text-2xl font-semibold">
+          Étape 4 : Traitement des vidéos
+        </h3>
+        <p>
+          Le traitement des vidéos sur Infrench est simple. Téléchargez
+          simplement vos vidéos et laissez l'application faire le reste.
+        </p>
 
-            <h3 class="text-2xl font-semibold">Étape 5 : Téléchargement des vidéos traitées</h3>
-            <p>Une fois le traitement terminé, téléchargez vos vidéos directement depuis l'application.</p>
+        <h3 class="text-xl sm:text-2xl font-semibold">
+          Étape 5 : Téléchargement des vidéos traitées
+        </h3>
+        <p>
+          Une fois le traitement terminé, téléchargez vos vidéos directement
+          depuis l'application.
+        </p>
 
-            <hr class="my-6">
+        <hr class="my-6" />
 
-            <h2 class="text-3xl font-bold mb-4">Améliorer votre anglais avec Infrench</h2>
-            <p>Notre application vous permet de sous-titrer facilement vos vidéos, ce qui peut grandement améliorer votre apprentissage de l'anglais. Voici comment :</p>
-            
-            <h3 class="text-2xl font-semibold">Avantages de l'utilisation des sous-titres</h3>
-            <ul class="list-disc list-inside mb-4">
-                <li><strong>Compréhension écrite et orale :</strong> Les sous-titres vous permettent de voir le texte écrit en même temps que vous entendez les mots, renforçant ainsi votre compréhension.</li>
-                <li><strong>Acquisition de vocabulaire :</strong> Apprenez de nouveaux mots et expressions en contexte.</li>
-                <li><strong>Prononciation et intonation :</strong> Les sous-titres vous aident à percevoir et reproduire des sons spécifiques.</li>
-                <li><strong>Mémoire renforcée :</strong> Associez les images, les sons et le texte pour mieux vous souvenir.</li>
-                <li><strong>Motivation et engagement :</strong> Apprendre avec des vidéos rend le processus plus agréable et engageant.</li>
-            </ul>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">
+          Améliorer votre anglais avec Infrench
+        </h2>
+        <p>
+          Notre application vous permet de sous-titrer facilement vos vidéos, ce
+          qui peut grandement améliorer votre apprentissage de l'anglais.
+        </p>
 
-            <h3 class="text-2xl font-semibold">Utiliser Infrench pour améliorer votre anglais</h3>
-            <p>Voici comment vous pouvez utiliser notre application pour améliorer votre anglais :</p>
-            <ul class="list-decimal list-inside mb-4">
-                <li>Chargez votre vidéo sur notre site.</li>
-                <li>Choisissez l'option de sous-titrage automatique.</li>
-                <li>Téléchargez la vidéo sous-titrée.</li>
-                <li>Regardez la vidéo sous-titrée pour améliorer votre compréhension et votre vocabulaire.</li>
-            </ul>
+        <h3 class="text-xl sm:text-2xl font-semibold">
+          Avantages de l'utilisation des sous-titres
+        </h3>
+        <ul class="list-disc list-inside mb-4 space-y-2">
+          <li>
+            <strong>Compréhension écrite et orale :</strong> Les sous-titres
+            vous permettent de voir le texte écrit en même temps que vous
+            entendez les mots.
+          </li>
+          <li>
+            <strong>Acquisition de vocabulaire :</strong> Apprenez de nouveaux
+            mots et expressions en contexte.
+          </li>
+          <li>
+            <strong>Prononciation et intonation :</strong> Les sous-titres vous
+            aident à percevoir et reproduire des sons spécifiques.
+          </li>
+        </ul>
 
-            <h3 class="text-2xl font-semibold">Études et références</h3>
-            <ul class="list-disc list-inside mb-4">
-                <li>Holobow, N. E., Lambert, W. E., & Sayegh, L. (1984). Pairing script and dialogue: Combinations that show promise for second or foreign language learning. <em>Language Learning</em>, 34(2), 39-58.</li>
-                <li>Bird, S. A., & Williams, J. N. (2002). The effect of bimodal input on implicit and explicit memory: An investigation into the benefits of within-language subtitling. <em>Applied Psycholinguistics</em>, 23(4), 509-533.</li>
-                <li>Vanderplank, R. (1988). The value of teletext sub-titles in language learning. <em>ELT Journal</em>, 42(4), 272-281.</li>
-                <li>Mitterer, H., & McQueen, J. M. (2009). Foreign subtitles help but native-language subtitles harm foreign speech perception. <em>PLoS ONE</em>, 4(11), e7785.</li>
-                <li>Vanderplank, R. (2010). Dealing with variable spoken language in the real world: Comments on Elmadlaoui’s ‘Linguistic Hybridization’. <em>Language Learning & Technology</em>, 14(3), 3-8.</li>
-            </ul>
+        <a href="/" class="btn-primary block text-center text-sm sm:text-base"
+          >Retour à l'accueil</a
+        >
+      </div>
+    </main>
 
-            <a href="/" class="p-3 bg-blue-600 text-white rounded-md block text-center hover:bg-blue-700 transition">Retour à l'accueil</a>
-        </div>
+   <!-- Footer -->
+   <footer class="footer text-white p-4 flex justify-between items-center">
+    <div class="flex items-center space-x-0.5">
+      <img
+        src="{{ url_for('static', filename='logo2.png') }}"
+        alt="Logo Infrench"
+        class="h-8"
+      />
+      <span class="font-bold">© 2024 Infrench</span>
     </div>
-</body>
+    <div class="flex space-x-4 mt-4 md:mt-0"></div>
+      <a href="https://www.instagram.com" target="_blank">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current"
+        >
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.33 3.608 1.305.975.976 1.243 2.243 1.305 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.33 2.633-1.305 3.608-.976.975-2.243 1.243-3.608 1.305-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.33-3.608-1.305-.975-.976-1.243-2.243-1.305-3.608-.058-1.265-.07-1.645-.07-4.849s.012-3.584.07-4.849c.062-1.366.33-2.633 1.305-3.608.976-.975 2.243-1.243 3.608-1.305 1.265-.058 1.645-.07 4.849-.07zm0-2.163c-3.257 0-3.667.012-4.947.072-1.597.074-3.01.34-4.097 1.427-1.087 1.087-1.353 2.5-1.427 4.097-.06 1.28-.072 1.69-.072 4.947s.012 3.667.072 4.947c.074 1.597.34 3.01 1.427 4.097 1.087 1.087 2.5 1.353 4.097 1.427 1.28.06 1.69.072 4.947.072s3.667-.012 4.947-.072c1.597-.074 3.01-.34 4.097-1.427 1.087-1.087 1.353-2.5 1.427-4.097.06-1.28.072-1.69.072-4.947s-.012-3.667-.072-4.947c-.074-1.597-.34-3.01-1.427-4.097-1.087-1.087-2.5-1.353-4.097-1.427-1.28-.06-1.69-.072-4.947-.072zm0 5.838c-3.407 0-6.163 2.756-6.163 6.163s2.756 6.163 6.163 6.163 6.163-2.756 6.163-6.163-2.756-6.163-6.163-6.163zm0 10.163c-2.211 0-4-1.789-4-4s1.789-4 4-4 4 1.789 4 4-1.789 4-4 4zm6.406-11.845c-.796 0-1.441-.646-1.441-1.441s.646-1.441 1.441-1.441 1.441.646 1.441 1.441-.646 1.441-1.441 1.441z"
+          />
+        </svg>
+      </a>
 
+      <a href="https://www.whatsapp.com" target="_blank">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current"
+        >
+          <path
+            d="M12 2.163c5.441 0 9.837 4.396 9.837 9.837 0 5.439-4.396 9.837-9.837 9.837s-9.837-4.398-9.837-9.837c0-5.441 4.396-9.837 9.837-9.837zm0-2.163c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-1.832 18.46c-1.287-.068-2.46-.44-3.537-1.078-.553-.339-1.01-.758-1.377-1.292l-.866-1.351.597-2.302 1.507.095c.426.033.781.39.947.833.113.29.282.568.508.83.31.35.7.61 1.148.713.345.079.689.146 1.034.209.532.112 1.074.245 1.625.39.13.035.27.065.408.108.091.028.189.039.271-.008.288-.165.507-.452.738-.717.075-.085.144-.179.204-.276.097-.154.086-.344-.005-.504l-.383-.646c-.065-.11-.101-.224-.089-.348.056-.524.216-1.042.389-1.552.065-.19.03-.382-.071-.54-.249-.385-.524-.751-.825-1.104-.383-.442-.758-.903-1.143-1.352-.227-.275-.441-.564-.659-.847-.06-.075-.148-.115-.247-.114-.304.006-.583.177-.798.405-.26.28-.516.563-.775.845-.2.218-.396.441-.59.662-.094.107-.202.159-.328.159l-.963-.002c-.25 0-.424-.14-.544-.351-.117-.21-.258-.404-.392-.605-.198-.302-.452-.576-.779-.716-.457-.195-.934-.279-1.419-.258-.394.017-.741.203-1.029.499-.197.207-.334.454-.414.735-.175.629-.166 1.26.014 1.883.175.614.459 1.193.855 1.731.738 1.012 1.707 1.737 2.846 2.185 1.158.458 2.374.667 3.644.663.622-.002 1.222-.137 1.77-.419.708-.354 1.296-.835 1.807-1.467.139-.173.267-.355.384-.544.13-.208.271-.412.389-.63.07-.129.197-.206.344-.219.315-.03.628-.06.943-.085.206-.016.412-.033.618-.05.321-.027.65-.053.968-.076.396-.029.792-.064 1.184-.147.056-.011.113-.008.168.01.274.084.442.352.468.644.024.263-.063.5-.225.716-.286.389-.588.76-.893 1.134-.233.292-.475.579-.73.859-.293.315-.589.627-.894.932-.337.337-.676.673-1.02 1.008-.649.639-1.33 1.218-2.084 1.698-1.293.845-2.66 1.483-4.116 1.748-.57.098-1.144.142-1.72.132z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    
+  </footer>
+  </body>
 </html>

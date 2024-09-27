@@ -2,11 +2,11 @@ from flask import Blueprint, render_template, redirect, url_for, request, flash,
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 import os
-from app.process_with_api import process_with_api
 from app.process_without_api import process_without_api
-from app.forms import ProcessWithApiForm, ProcessWithoutApiForm
+from app.forms import ProcessWithoutApiForm
 from app.models import Video, User  # Importez les modèles mongoengine
 import logging
+from app.forms import ForgotPasswordForm
 
 routes_bp = Blueprint('routes', __name__)
 
@@ -42,30 +42,8 @@ def dashboard():
     logger.debug(f"Accès au tableau de bord par l'utilisateur : {current_user.username}")
     
     videos = Video.objects(user_id=current_user.id)
-    process_with_api_form = ProcessWithApiForm()
     process_without_api_form = ProcessWithoutApiForm()
 
-    if process_with_api_form.validate_on_submit():
-        video_file = process_with_api_form.video.data
-        api_key = process_with_api_form.api_key.data
-        if video_file and api_key:
-            original_filename = secure_filename(video_file.filename)
-            save_path = os.path.join(current_app.config['UPLOAD_FOLDER'], original_filename)
-            video_file.save(save_path)
-            logger.info(f"Fichier téléchargé avec API : {original_filename}")
-
-            try:
-                output_filename = add_suffix_to_filename(original_filename, "traduction")
-                output_path = os.path.join(current_app.config['UPLOAD_FOLDER'], output_filename)
-                process_with_api(save_path, output_path, api_key)
-                logger.info(f"Vidéo traitée avec API : {output_filename}")
-                flash("Vidéo traitée avec succès avec l'API!", 'success')
-                Video(user_id=current_user.id, original_filename=original_filename, filename=output_filename).save()
-            except Exception as e:
-                logger.error(f"Erreur lors du traitement avec API : {str(e)}")
-                flash(str(e), 'error')
-                return redirect(url_for('routes.dashboard'))
-    
     if process_without_api_form.validate_on_submit():
         video_file = process_without_api_form.video.data
         if video_file and allowed_file(video_file.filename):
@@ -78,8 +56,12 @@ def dashboard():
                 output_filename = add_suffix_to_filename(original_filename, "traduction")
                 output_path = os.path.join(current_app.config['UPLOAD_FOLDER'], output_filename)
                 process_without_api(save_path, output_path)
-                logger.info(f"Vidéo traitée sans API : {output_filename}")
-                flash('Vidéo traitée sans API avec succès!', 'success')
+                logger.info(f"Vidéo traitée et réencodée avec succès : {output_filename}")
+
+                # Supprimer la vidéo originale
+                os.remove(save_path)
+                
+                flash('Vidéo traitée et réencodée avec succès!', 'success')
                 Video(user_id=current_user.id, original_filename=original_filename, filename=output_filename).save()
             except Exception as e:
                 logger.error(f"Erreur lors du traitement sans API : {str(e)}")
@@ -90,33 +72,7 @@ def dashboard():
                            title='Dashboard', 
                            username=current_user.username, 
                            videos=videos, 
-                           process_with_api_form=process_with_api_form,
                            process_without_api_form=process_without_api_form)
-
-@routes_bp.route('/process_with_api', methods=['POST'])
-@login_required
-def process_with_api_route():
-    form = ProcessWithApiForm()
-    if form.validate_on_submit():
-        video_file = form.video.data
-        api_key = form.api_key.data
-        if video_file and api_key:
-            original_filename = secure_filename(video_file.filename)
-            save_path = os.path.join(current_app.config['UPLOAD_FOLDER'], original_filename)
-            video_file.save(save_path)
-            logger.info(f"Fichier téléchargé pour traitement avec API : {original_filename}")
-
-            try:
-                output_filename = add_suffix_to_filename(original_filename, "traduction")
-                output_path = os.path.join(current_app.config['UPLOAD_FOLDER'], output_filename)
-                process_with_api(save_path, output_path, api_key)
-                logger.info(f"Vidéo traitée avec API : {output_filename}")
-                flash("Vidéo traitée avec succès avec l'API!", 'success')
-                Video(user_id=current_user.id, original_filename=original_filename, filename=output_filename).save()
-            except Exception as e:
-                logger.error(f"Erreur lors du traitement avec API : {str(e)}")
-                flash(str(e), 'error')
-    return redirect(url_for('routes.dashboard'))
 
 @routes_bp.route('/process_without_api', methods=['POST'])
 @login_required
@@ -134,8 +90,12 @@ def process_without_api_route():
                 output_filename = add_suffix_to_filename(original_filename, "traduction")
                 output_path = os.path.join(current_app.config['UPLOAD_FOLDER'], output_filename)
                 process_without_api(save_path, output_path)
-                logger.info(f"Vidéo traitée sans API : {output_filename}")
-                flash('Vidéo traitée sans API avec succès!', 'success')
+                logger.info(f"Vidéo traitée et réencodée avec succès : {output_filename}")
+
+                # Supprimer la vidéo originale
+                os.remove(save_path)
+
+                flash('Vidéo traitée et réencodée avec succès!', 'success')
                 Video(user_id=current_user.id, original_filename=original_filename, filename=output_filename).save()
             except Exception as e:
                 logger.error(f"Erreur lors du traitement sans API : {str(e)}")
@@ -172,6 +132,22 @@ def delete_video(video_id):
         flash(str(e), 'error')
     
     return redirect(url_for('routes.dashboard'))
+
+@routes_bp.route('/forgot_password', methods=['GET', 'POST'])
+def forgot_password():
+    form = ForgotPasswordForm()  # Créez une instance du formulaire
+
+    if form.validate_on_submit():  # Si le formulaire est validé
+        email = form.email.data  # Obtenez l'adresse email du formulaire
+
+        # Logique pour traiter l'email et envoyer un lien de réinitialisation du mot de passe
+        flash('Un lien de réinitialisation a été envoyé à votre adresse e-mail.', 'success')
+        return redirect(url_for('routes.index'))  # Redirigez vers la page d'accueil ou une autre page
+
+    # Si la méthode est GET ou si la validation échoue, affichez la page de réinitialisation du mot de passe
+    return render_template('forgot_password.html', form=form)
+
+
 
 @routes_bp.route('/admin/stats')
 @login_required
